@@ -60,6 +60,8 @@ public class MemberService {
         member.setEmail(request.getEmail());
         member.setPassword(passwordService.hashPassword(request.getPassword()));
         member.setPhone(request.getPhone());
+        member.setWhatsapp(request.getWhatsapp());
+        member.setTelegram(request.getTelegram());
         member.setPosition(request.getPosition());
         member.setTitle(request.getTitle());
         member.setResearchArea(request.getResearchArea());
@@ -96,6 +98,10 @@ public class MemberService {
                 member.setEmail(dto.getEmail());
             if (dto.getPhone() != null)
                 member.setPhone(dto.getPhone());
+            if (dto.getWhatsapp() != null)
+                member.setWhatsapp(dto.getWhatsapp());
+            if (dto.getTelegram() != null)
+                member.setTelegram(dto.getTelegram());
             if (dto.getPosition() != null)
                 member.setPosition(dto.getPosition());
             if (dto.getJoinedDate() != null)
@@ -191,6 +197,10 @@ public class MemberService {
                 member.setEmail(dto.getEmail());
             if (dto.getPhone() != null)
                 member.setPhone(dto.getPhone());
+            if (dto.getWhatsapp() != null)
+                member.setWhatsapp(dto.getWhatsapp());
+            if (dto.getTelegram() != null)
+                member.setTelegram(dto.getTelegram());
             if (dto.getBio() != null)
                 member.setBio(dto.getBio());
             if (dto.getPhotoUrl() != null)
@@ -316,6 +326,8 @@ public class MemberService {
                 member.getEmail(),
                 member.getSecurityCode(),
                 member.getPhone(),
+                member.getWhatsapp(),
+                member.getTelegram(),
                 member.getPosition(),
                 member.getTitle(),
                 member.getResearchArea(),

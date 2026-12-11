@@ -17,6 +17,8 @@ public class CreateMemberRequest {
     private String password;
     private String securityCode;
     private String phone;
+    private String whatsapp;
+    private String telegram;
     private String position;
     private String title;
     private String researchArea;

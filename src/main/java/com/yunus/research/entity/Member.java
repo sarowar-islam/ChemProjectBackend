@@ -35,6 +35,10 @@ public class Member {
 
     private String phone;
 
+    private String whatsapp;
+
+    private String telegram;
+
     private String position;
 
     private String title;
