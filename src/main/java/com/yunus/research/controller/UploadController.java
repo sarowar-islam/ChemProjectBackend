@@ -6,11 +6,17 @@ import com.yunus.research.service.MemberService;
 import com.yunus.research.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/api/upload")
@@ -85,6 +91,30 @@ public class UploadController {
     }
 
     /**
+     * Proxy a Cloudinary document (e.g. PDF) with inline disposition so browser
+     * PDF viewers work even when Cloudinary blocks direct public PDF delivery (HTTP 401).
+     */
+    @GetMapping("/proxy")
+    public ResponseEntity<byte[]> proxyCloudinaryFile(@RequestParam("url") String url) {
+        try {
+            CloudinaryService.ProxiedFile file = cloudinaryService.fetchCloudinaryFile(url);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(file.contentType()));
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename(file.filename(), StandardCharsets.UTF_8)
+                    .build());
+            headers.setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic());
+            return ResponseEntity.ok().headers(headers).body(file.bytes());
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid proxy request for URL {}: {}", url, e.getMessage());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Failed to proxy Cloudinary file {}: {}", url, e.getMessage(), e);
+            return ResponseEntity.status(502).build();
+        }
+    }
+
+    /**
      * Upload a hero image to Cloudinary
      *
      * @param file The image file to upload
@@ -127,6 +157,30 @@ public class UploadController {
     }
 
     /**
+     * Proxy a Cloudinary document (e.g. PDF) with inline disposition so browser
+     * PDF viewers work even when Cloudinary blocks direct public PDF delivery (HTTP 401).
+     */
+    @GetMapping("/proxy")
+    public ResponseEntity<byte[]> proxyCloudinaryFile(@RequestParam("url") String url) {
+        try {
+            CloudinaryService.ProxiedFile file = cloudinaryService.fetchCloudinaryFile(url);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(file.contentType()));
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename(file.filename(), StandardCharsets.UTF_8)
+                    .build());
+            headers.setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic());
+            return ResponseEntity.ok().headers(headers).body(file.bytes());
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid proxy request for URL {}: {}", url, e.getMessage());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Failed to proxy Cloudinary file {}: {}", url, e.getMessage(), e);
+            return ResponseEntity.status(502).build();
+        }
+    }
+
+    /**
      * Upload a notice file (image, PDF, document) to Cloudinary
      *
      * @param file The file to upload
@@ -158,6 +212,30 @@ public class UploadController {
                     "success", false,
                     "error", e.getMessage(),
                     "message", e.getMessage()));
+        }
+    }
+
+    /**
+     * Proxy a Cloudinary document (e.g. PDF) with inline disposition so browser
+     * PDF viewers work even when Cloudinary blocks direct public PDF delivery (HTTP 401).
+     */
+    @GetMapping("/proxy")
+    public ResponseEntity<byte[]> proxyCloudinaryFile(@RequestParam("url") String url) {
+        try {
+            CloudinaryService.ProxiedFile file = cloudinaryService.fetchCloudinaryFile(url);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(file.contentType()));
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename(file.filename(), StandardCharsets.UTF_8)
+                    .build());
+            headers.setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic());
+            return ResponseEntity.ok().headers(headers).body(file.bytes());
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid proxy request for URL {}: {}", url, e.getMessage());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Failed to proxy Cloudinary file {}: {}", url, e.getMessage(), e);
+            return ResponseEntity.status(502).build();
         }
     }
 
@@ -207,6 +285,30 @@ public class UploadController {
     }
 
     /**
+     * Proxy a Cloudinary document (e.g. PDF) with inline disposition so browser
+     * PDF viewers work even when Cloudinary blocks direct public PDF delivery (HTTP 401).
+     */
+    @GetMapping("/proxy")
+    public ResponseEntity<byte[]> proxyCloudinaryFile(@RequestParam("url") String url) {
+        try {
+            CloudinaryService.ProxiedFile file = cloudinaryService.fetchCloudinaryFile(url);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(file.contentType()));
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename(file.filename(), StandardCharsets.UTF_8)
+                    .build());
+            headers.setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic());
+            return ResponseEntity.ok().headers(headers).body(file.bytes());
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid proxy request for URL {}: {}", url, e.getMessage());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Failed to proxy Cloudinary file {}: {}", url, e.getMessage(), e);
+            return ResponseEntity.status(502).build();
+        }
+    }
+
+    /**
      * Upload an instrument document (SOP or Operating Procedure) to Cloudinary
      *
      * @param file The document file to upload
@@ -243,6 +345,30 @@ public class UploadController {
                     "success", false,
                     "error", e.getMessage(),
                     "message", e.getMessage()));
+        }
+    }
+
+    /**
+     * Proxy a Cloudinary document (e.g. PDF) with inline disposition so browser
+     * PDF viewers work even when Cloudinary blocks direct public PDF delivery (HTTP 401).
+     */
+    @GetMapping("/proxy")
+    public ResponseEntity<byte[]> proxyCloudinaryFile(@RequestParam("url") String url) {
+        try {
+            CloudinaryService.ProxiedFile file = cloudinaryService.fetchCloudinaryFile(url);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(file.contentType()));
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename(file.filename(), StandardCharsets.UTF_8)
+                    .build());
+            headers.setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic());
+            return ResponseEntity.ok().headers(headers).body(file.bytes());
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid proxy request for URL {}: {}", url, e.getMessage());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Failed to proxy Cloudinary file {}: {}", url, e.getMessage(), e);
+            return ResponseEntity.status(502).build();
         }
     }
 
@@ -310,6 +436,30 @@ public class UploadController {
                     "success", false,
                     "error", e.getMessage(),
                     "message", e.getMessage()));
+        }
+    }
+
+    /**
+     * Proxy a Cloudinary document (e.g. PDF) with inline disposition so browser
+     * PDF viewers work even when Cloudinary blocks direct public PDF delivery (HTTP 401).
+     */
+    @GetMapping("/proxy")
+    public ResponseEntity<byte[]> proxyCloudinaryFile(@RequestParam("url") String url) {
+        try {
+            CloudinaryService.ProxiedFile file = cloudinaryService.fetchCloudinaryFile(url);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(file.contentType()));
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename(file.filename(), StandardCharsets.UTF_8)
+                    .build());
+            headers.setCacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic());
+            return ResponseEntity.ok().headers(headers).body(file.bytes());
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid proxy request for URL {}: {}", url, e.getMessage());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Failed to proxy Cloudinary file {}: {}", url, e.getMessage(), e);
+            return ResponseEntity.status(502).build();
         }
     }
 }
